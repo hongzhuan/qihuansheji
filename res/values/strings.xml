@@ -329,6 +329,6 @@
     <string name="gc_leaderboard_contacts_search_hint">搜索</string>
     <string name="gc_leaderboard_contacts_next_page">正在加载下一页...</string>
     <string name="gc_leaderboard_empty_friend_scores">暂无排行信息！</string>
-    <string name="app_name">奇幻射击</string>
+    <string name="app_name">奇幻射击·修复版</string>
     <string name="menu_settings">Settings</string>
 </resources>
