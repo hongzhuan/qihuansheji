@@ -1,6 +1,23 @@
 # qihuansheji
 奇幻射击的反编译并尝试bug修复
 
+## [奇幻射击 v1.4 经典修复版与无限资源版](https://github.com/hongzhuan/qihuansheji/releases/tag/v1.4)
+
+两个版本都基于原版 1.0.2，启动后直接进入游戏。炸弹落空后不再造成残留伤害，直接命中仍会扣血。怪物在空中被击败时，掉落的宝箱会落在地面。
+
+| 下载 | 适合的玩法 |
+| --- | --- |
+| [经典修复版 APK](https://github.com/hongzhuan/qihuansheji/releases/download/v1.4/FantasyShooter-1.0.2-classic.apk) | 保留原有金币、击杀数、道具和角色成长规则 |
+| [无限资源版 APK](https://github.com/hongzhuan/qihuansheji/releases/download/v1.4/FantasyShooter-1.0.2-unlimited.apk) | 可反复消费金币、累计击杀数、奇幻币和两种英雄碎片，触屏使用已装备的主动道具不扣次数 |
+
+无限资源版的金币和累计击杀数各为 9,999,999，奇幻币为 999,999，两种英雄碎片各为 9,999。角色仍需手动解锁，单局击杀照常统计。
+
+**安装前请保留旧游戏。** 两个包使用不同的应用 ID，可与原版、v1.2 或 v1.3.1 共存，各自从新存档开始。它们不包含存档迁移和导入导出功能。需要存档管理的玩家可继续使用 [v1.3.1](https://github.com/hongzhuan/qihuansheji/releases/tag/v1.3.1)。
+
+v1.4 是本次发布标签，APK 版本名沿用 1.0.2 并带有 classic 或 unlimited 后缀。两个 APK 均使用项目测试签名，需要手机支持 32 位 ARM 应用。
+
+[查看两个版本的源码、构建步骤和验证脚本](https://github.com/hongzhuan/qihuansheji/tree/v1.4/tools/classic)
+
 ## [1.3.1 存档迁移版下载](https://github.com/hongzhuan/qihuansheji/releases/tag/v1.3.1)
 
 新玩家只需安装 FantasyShooter-1.3.1.apk。首次从原版或 1.2 迁移时另装 FantasyShooter-Migration-1.0.apk，需要 Android 11 以上（含 11）及 Shizuku 无线调试。日常导入导出无需助手。游戏需要 32 位 ARM 运行支持。
