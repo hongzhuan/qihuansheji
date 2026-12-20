@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import unlimited
+from stability import lifetime
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import bomb_fix
@@ -20,7 +21,7 @@ ID = 'com.hongzhuan.qihuansheji'
 VARIANTS = {'classic': '奇幻射击·经典修复', 'unlimited': '奇幻射击·无限资源'}
 
 
-def payload(base, variant):
+def payload(base, variant, tmp, cecil):
     bullet = bomb_fix.ASSET.relative_to(ROOT).as_posix()
     data = bomb_fix.ASSET.read_bytes()
     bomb_fix.verify(data)
@@ -29,10 +30,22 @@ def payload(base, variant):
     if bomb_fix.transform(base.read(bullet)) != data or chest_fix.replace(
             base.read(unlimited.CS), chest_fix.LOG, chest_fix.GROUND) != fixed:
         raise ValueError('Patch does not match base game')
-    patches = {bullet: data, unlimited.CS: fixed}
+    patches = {bullet: lifetime.patch(data), unlimited.CS: fixed,
+               unlimited.UNITY: base.read(unlimited.UNITY)}
+    # v1.4 wallet edits use offsets in the original assemblies. Apply them
+    # before Cecil rebuilds the method bodies and metadata for either flavor.
+    for path, digest in unlimited.INPUT.items():
+        if sha256(patches[path]).hexdigest() != digest:
+            raise ValueError('Unexpected assembly: ' + path)
     if variant == 'unlimited':
         for path in unlimited.INPUT:
-            patches[path] = unlimited.transform(path, patches.get(path, base.read(path)))
+            patches[path] = unlimited.transform(path, patches[path])
+    for path in unlimited.INPUT:
+        (tmp / Path(path).name).write_bytes(patches[path])
+    run(['pwsh', '-NoProfile', '-File', HERE / 'stability/apply.ps1',
+         '-Cecil', cecil, '-Work', tmp], check=True)
+    for path in unlimited.INPUT:
+        patches[path] = (tmp / 'patched' / Path(path).name).read_bytes()
     return patches
 
 
@@ -40,8 +53,8 @@ def build(args, variant):
     package = ID + '.' + variant
     output = args.out / (variant + '.apk')
     with TemporaryDirectory() as temp, ZipFile(args.base) as game:
-        patches = payload(game, variant)
         tmp = Path(temp)
+        patches = payload(game, variant, tmp, args.cecil)
         res = tmp / 'res'
         shutil.copytree(ROOT / 'res', res)
         strings = res / 'values/strings.xml'
@@ -57,7 +70,7 @@ def build(args, variant):
         compiled = tmp / 'res.apk'
         run([args.aapt, 'package', '-f', '-M', manifest, '-S', res, '-I', args.platform,
              '--min-sdk-version', '9', '--target-sdk-version', '24', '--version-name',
-             '1.0.2-' + variant, '--version-code', '102', '-F', compiled], check=True)
+             '1.5.0-' + variant, '--version-code', '150', '-F', compiled], check=True)
         ids = resources(args.aapt, args.base)
         if not ids or ids != resources(args.aapt, compiled):
             raise ValueError('Resource IDs changed')
@@ -84,7 +97,7 @@ def build(args, variant):
 
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
-    for key in ('base', 'aapt', 'platform', 'out'):
+    for key in ('base', 'aapt', 'platform', 'out', 'cecil'):
         parser.add_argument('--' + key, type=Path, required=True)
     args = parser.parse_args()
     if sha256(args.base.read_bytes()).hexdigest() != BASE_HASH:

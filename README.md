@@ -1,6 +1,21 @@
 # qihuansheji
 奇幻射击的反编译并尝试bug修复
 
+## [奇幻射击 v1.5 长局稳定性修复版](https://github.com/hongzhuan/qihuansheji/releases/tag/v1.5)
+
+| 下载 | 资源规则 |
+| --- | --- |
+| [经典修复版 APK](https://github.com/hongzhuan/qihuansheji/releases/download/v1.5/FantasyShooter-1.5.0-classic.apk) | 保留原有金币、击杀数、道具和角色成长规则 |
+| [无限资源版 APK](https://github.com/hongzhuan/qihuansheji/releases/download/v1.5/FantasyShooter-1.5.0-unlimited.apk) | 沿用 v1.4 的金币、累计击杀、奇幻币、两种英雄碎片和已装备主动道具规则 |
+
+**从 v1.4 升级时，选择原来使用的版本直接覆盖安装，请勿先卸载。** 两版延续各自的包名和相同的项目测试签名，Android 版本号升至 150。经典版和无限资源版可以共存，进度各自独立。手机需要支持 32 位 ARM 应用。
+
+两版保留炸弹、宝箱修复和原版启动流程。此次修复了 19 种弹体在默认动画缺失时无法回收的问题，避免同类怪物重复注册动画事件，及时清理失效子弹引用，并在拾取提示淡出后释放文字对象。原先偶发的闪退尚未取得崩溃堆栈，不能确认所有闪退都由这些问题引起。
+
+从原版、v1.2 或 v1.3.1 安装本版会使用独立存档。请保留原应用。需要手机存档迁移及导入导出的玩家可继续使用 [v1.3.1](https://github.com/hongzhuan/qihuansheji/releases/tag/v1.3.1)。
+
+[补丁源码、构建步骤和回归测试](tools/classic/README.md)
+
 ## [奇幻射击 v1.4 经典修复版与无限资源版](https://github.com/hongzhuan/qihuansheji/releases/tag/v1.4)
 
 两个版本都基于原版 1.0.2，启动后直接进入游戏。炸弹落空后不再造成残留伤害，直接命中仍会扣血。怪物在空中被击败时，掉落的宝箱会落在地面。
